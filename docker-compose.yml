@@ -1,0 +1,16 @@
+version: '3.8'
+services:
+  comms-plan:
+    build: .
+    container_name: tak-comms-plan
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./certs:/certs:ro
+      - ./data:/app/data
+      - ./logs:/app/logs
+    networks:
+      - tak-network
+networks:
+  tak-network:
+    driver: bridge
